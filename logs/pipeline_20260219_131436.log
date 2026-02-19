@@ -1,0 +1,172 @@
+2026-02-19 13:14:38 | INFO     | run_pipeline | ============================================================
+2026-02-19 13:14:38 | INFO     | run_pipeline |   TITANIC ETL PIPELINE — STARTING
+2026-02-19 13:14:38 | INFO     | run_pipeline | ============================================================
+2026-02-19 13:14:38 | INFO     | run_pipeline | ============================================================
+2026-02-19 13:14:38 | INFO     | run_pipeline | PIPELINE STEP 1 — Data Ingestion (Web → S3)
+2026-02-19 13:14:38 | INFO     | run_pipeline | ============================================================
+2026-02-19 13:14:38 | INFO     | data_ingestion | === STEP 1 — DATA INGESTION ===
+2026-02-19 13:14:38 | INFO     | data_ingestion | Fetching data from: https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv
+2026-02-19 13:14:38 | INFO     | data_ingestion | HTTP 200 — received 60302 bytes
+2026-02-19 13:14:38 | INFO     | s3_connection | Initialising S3 client...
+2026-02-19 13:14:39 | INFO     | s3_connection | Successfully connected to S3 (bucket: raw-titanic-pasenger-data, region: us-east-1)
+2026-02-19 13:14:39 | INFO     | s3_connection | Uploading raw content as 'titanic.csv' to S3...
+2026-02-19 13:14:39 | INFO     | s3_connection | 'titanic.csv' raw content successfully uploaded to S3
+2026-02-19 13:14:39 | INFO     | data_ingestion | Data ingestion complete — 'titanic.csv' is now in S3.
+2026-02-19 13:14:39 | INFO     | run_pipeline | ✅  Step 1 ('Data Ingestion (Web → S3)') completed in 1.02 seconds
+2026-02-19 13:14:39 | INFO     | run_pipeline | ============================================================
+2026-02-19 13:14:39 | INFO     | run_pipeline | PIPELINE STEP 2 — Data Extraction (S3 → DataFrame)
+2026-02-19 13:14:39 | INFO     | run_pipeline | ============================================================
+2026-02-19 13:14:39 | INFO     | data_extraction | === STEP 2 — DATA EXTRACTION ===
+2026-02-19 13:14:39 | INFO     | data_extraction | Extracting 'titanic.csv' from S3...
+2026-02-19 13:14:39 | INFO     | s3_connection | Initialising S3 client...
+2026-02-19 13:14:39 | INFO     | s3_connection | Successfully connected to S3 (bucket: raw-titanic-pasenger-data, region: us-east-1)
+2026-02-19 13:14:39 | INFO     | s3_connection | Reading 'titanic.csv' from S3 bucket 'raw-titanic-pasenger-data'...
+2026-02-19 13:14:40 | INFO     | s3_connection | Successfully read 'titanic.csv' — shape: (891, 12)
+2026-02-19 13:14:40 | INFO     | data_extraction | Extraction successful — 891 rows, 12 columns
+2026-02-19 13:14:40 | DEBUG    | data_extraction | Columns: ['PassengerId', 'Survived', 'Pclass', 'Name', 'Sex', 'Age', 'SibSp', 'Parch', 'Ticket', 'Fare', 'Cabin', 'Embarked']
+2026-02-19 13:14:40 | INFO     | run_pipeline | ✅  Step 2 ('Data Extraction (S3 → DataFrame)') completed in 0.55 seconds
+2026-02-19 13:14:40 | INFO     | run_pipeline | Raw data shape: (891, 12) | nulls:
+Age         177
+Cabin       687
+Embarked      2
+dtype: int64
+2026-02-19 13:14:40 | INFO     | run_pipeline | ============================================================
+2026-02-19 13:14:40 | INFO     | run_pipeline | PIPELINE STEP 3 — Data Cleaning & Upload (Transform → S3)
+2026-02-19 13:14:40 | INFO     | run_pipeline | ============================================================
+2026-02-19 13:14:40 | INFO     | cleaning | === STEP 4 — CLEANING & UPLOAD TO S3 ===
+2026-02-19 13:14:40 | INFO     | ETL_MAIN | === STEP 3 — DATA TRANSFORMATION ===
+2026-02-19 13:14:40 | INFO     | ETL_MAIN | Loading raw data from S3 into transformer...
+2026-02-19 13:14:40 | INFO     | data_extraction | === STEP 2 — DATA EXTRACTION ===
+2026-02-19 13:14:40 | INFO     | data_extraction | Extracting 'titanic.csv' from S3...
+2026-02-19 13:14:40 | INFO     | s3_connection | Initialising S3 client...
+2026-02-19 13:14:40 | INFO     | s3_connection | Successfully connected to S3 (bucket: raw-titanic-pasenger-data, region: us-east-1)
+2026-02-19 13:14:40 | INFO     | s3_connection | Reading 'titanic.csv' from S3 bucket 'raw-titanic-pasenger-data'...
+2026-02-19 13:14:40 | INFO     | s3_connection | Successfully read 'titanic.csv' — shape: (891, 12)
+2026-02-19 13:14:40 | INFO     | data_extraction | Extraction successful — 891 rows, 12 columns
+2026-02-19 13:14:40 | DEBUG    | data_extraction | Columns: ['PassengerId', 'Survived', 'Pclass', 'Name', 'Sex', 'Age', 'SibSp', 'Parch', 'Ticket', 'Fare', 'Cabin', 'Embarked']
+2026-02-19 13:14:40 | INFO     | ETL_MAIN | DataTransformer ready — 891 rows loaded
+2026-02-19 13:14:40 | INFO     | ETL_MAIN | Running all transformation steps...
+2026-02-19 13:14:40 | INFO     | ETL_MAIN | drop_duplicates: removed 0 duplicate row(s) (891 → 891)
+2026-02-19 13:14:40 | INFO     | ETL_MAIN | encode_gender: 'male' → 'M', 'female' → 'F' | distribution: {'M': 577, 'F': 314}
+2026-02-19 13:14:40 | INFO     | ETL_MAIN | age_to_int: filled 177 null Age value(s) with 0 and cast to int
+2026-02-19 13:14:40 | INFO     | ETL_MAIN | round_fare: Fare column rounded to 1 decimal place
+2026-02-19 13:14:40 | INFO     | ETL_MAIN | Transformation complete — final shape: (891, 12)
+2026-02-19 13:14:40 | DEBUG    | ETL_MAIN | Null counts after transformation:
+Cabin       687
+Embarked      2
+dtype: int64
+2026-02-19 13:14:40 | INFO     | cleaning | Cleaned data preview (first 5 rows):
+   PassengerId  Survived  Pclass  ...  Fare Cabin  Embarked
+0            1         0       3  ...   7.2   NaN         S
+1            2         1       1  ...  71.3   C85         C
+2            3         1       3  ...   7.9   NaN         S
+3            4         1       1  ...  53.1  C123         S
+4            5         0       3  ...   8.0   NaN         S
+
+[5 rows x 12 columns]
+2026-02-19 13:14:40 | INFO     | cleaning | Null counts after cleaning:
+PassengerId      0
+Survived         0
+Pclass           0
+Name             0
+Sex              0
+Age              0
+SibSp            0
+Parch            0
+Ticket           0
+Fare             0
+Cabin          687
+Embarked         2
+dtype: int64
+2026-02-19 13:14:40 | INFO     | s3_connection | Initialising S3 client...
+2026-02-19 13:14:40 | INFO     | s3_connection | Successfully connected to S3 (bucket: raw-titanic-pasenger-data, region: us-east-1)
+2026-02-19 13:14:40 | INFO     | s3_connection | Uploading DataFrame as 'titanic_cleaned.csv' to S3...
+2026-02-19 13:14:40 | INFO     | s3_connection | 'titanic_cleaned.csv' successfully uploaded to S3 (rows: 891)
+2026-02-19 13:14:40 | INFO     | cleaning | Cleaning step complete — 'titanic_cleaned.csv' uploaded to S3.
+2026-02-19 13:14:40 | INFO     | run_pipeline | ✅  Step 3 ('Data Cleaning & Upload (Transform → S3)') completed in 0.71 seconds
+2026-02-19 13:14:40 | INFO     | run_pipeline | ============================================================
+2026-02-19 13:14:40 | INFO     | run_pipeline | PIPELINE STEP 4 — Load to PostgreSQL (S3 → PostgreSQL)
+2026-02-19 13:14:40 | INFO     | run_pipeline | ============================================================
+2026-02-19 13:14:40 | INFO     | data_to_postgresql | === STEP 5 — LOAD TO POSTGRESQL ===
+2026-02-19 13:14:40 | INFO     | s3_connection | Initialising S3 client...
+2026-02-19 13:14:40 | INFO     | s3_connection | Successfully connected to S3 (bucket: raw-titanic-pasenger-data, region: us-east-1)
+2026-02-19 13:14:40 | INFO     | s3_connection | Reading 'titanic_cleaned.csv' from S3 bucket 'raw-titanic-pasenger-data'...
+2026-02-19 13:14:41 | INFO     | s3_connection | Successfully read 'titanic_cleaned.csv' — shape: (891, 12)
+2026-02-19 13:14:41 | INFO     | data_to_postgresql | Read 'titanic_cleaned.csv' from S3 — 891 rows, 12 columns
+2026-02-19 13:14:41 | INFO     | data_to_postgresql | Casting column data types...
+2026-02-19 13:14:41 | INFO     | data_to_postgresql | Column types cast successfully
+2026-02-19 13:14:41 | INFO     | data_to_postgresql | Connecting to PostgreSQL at localhost:5432/postgres...
+2026-02-19 13:14:41 | INFO     | data_to_postgresql | PostgreSQL connection established
+2026-02-19 13:14:41 | INFO     | data_to_postgresql | Ensuring table 'Titanic.titanic' exists...
+2026-02-19 13:14:41 | INFO     | data_to_postgresql | Table 'Titanic.titanic' is ready
+2026-02-19 13:14:41 | INFO     | data_to_postgresql | Inserting 891 rows into 'Titanic.titanic'...
+2026-02-19 13:14:41 | ERROR    | data_to_postgresql | Error inserting data into PostgreSQL: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "titanic_pkey"
+DETAIL:  Key (passengerid)=(1) already exists.
+
+[SQL: INSERT INTO "Titanic".titanic (passengerid, survived, pclass, name, sex, age, sibsp, parch, ticket, fare, cabin, embarked) VALUES (%(passengerid__0)s, %(survived__0)s, %(pclass__0)s, %(name__0)s, %(sex__0)s, %(age__0)s, %(sibsp__0)s, %(parch__0)s, %( ... 178440 characters truncated ... , %(sibsp__890)s, %(parch__890)s, %(ticket__890)s, %(fare__890)s, %(cabin__890)s, %(embarked__890)s)]
+[parameters: {'age__0': 22, 'pclass__0': 3, 'embarked__0': 'S', 'passengerid__0': 1, 'sex__0': 'M', 'sibsp__0': 1, 'fare__0': 7.2, 'name__0': 'Braund, Mr. Owen Harris', 'parch__0': 0, 'cabin__0': '', 'ticket__0': 'A/5 21171', 'survived__0': 0, 'age__1': 38, 'pclass__1': 1, 'embarked__1': 'C', 'passengerid__1': 2, 'sex__1': 'F', 'sibsp__1': 1, 'fare__1': 71.3, 'name__1': 'Cumings, Mrs. John Bradley (Florence Briggs Thayer)', 'parch__1': 0, 'cabin__1': 'C85', 'ticket__1': 'PC 17599', 'survived__1': 1, 'age__2': 26, 'pclass__2': 3, 'embarked__2': 'S', 'passengerid__2': 3, 'sex__2': 'F', 'sibsp__2': 0, 'fare__2': 7.9, 'name__2': 'Heikkinen, Miss. Laina', 'parch__2': 0, 'cabin__2': '', 'ticket__2': 'STON/O2. 3101282', 'survived__2': 1, 'age__3': 35, 'pclass__3': 1, 'embarked__3': 'S', 'passengerid__3': 4, 'sex__3': 'F', 'sibsp__3': 1, 'fare__3': 53.1, 'name__3': 'Futrelle, Mrs. Jacques Heath (Lily May Peel)', 'parch__3': 0, 'cabin__3': 'C123', 'ticket__3': '113803', 'survived__3': 1, 'age__4': 35, 'pclass__4': 3 ... 10592 parameters truncated ... 'ticket__886': '211536', 'survived__886': 0, 'age__887': 19, 'pclass__887': 1, 'embarked__887': 'S', 'passengerid__887': 888, 'sex__887': 'F', 'sibsp__887': 0, 'fare__887': 30.0, 'name__887': 'Graham, Miss. Margaret Edith', 'parch__887': 0, 'cabin__887': 'B42', 'ticket__887': '112053', 'survived__887': 1, 'age__888': 0, 'pclass__888': 3, 'embarked__888': 'S', 'passengerid__888': 889, 'sex__888': 'F', 'sibsp__888': 1, 'fare__888': 23.4, 'name__888': 'Johnston, Miss. Catherine Helen "Carrie"', 'parch__888': 2, 'cabin__888': '', 'ticket__888': 'W./C. 6607', 'survived__888': 0, 'age__889': 26, 'pclass__889': 1, 'embarked__889': 'C', 'passengerid__889': 890, 'sex__889': 'M', 'sibsp__889': 0, 'fare__889': 30.0, 'name__889': 'Behr, Mr. Karl Howell', 'parch__889': 0, 'cabin__889': 'C148', 'ticket__889': '111369', 'survived__889': 1, 'age__890': 32, 'pclass__890': 3, 'embarked__890': 'Q', 'passengerid__890': 891, 'sex__890': 'M', 'sibsp__890': 0, 'fare__890': 7.8, 'name__890': 'Dooley, Mr. Patrick', 'parch__890': 0, 'cabin__890': '', 'ticket__890': '370376', 'survived__890': 0}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+Traceback (most recent call last):
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 2125, in _exec_insertmany_context
+    dialect.do_execute(
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "titanic_pkey"
+DETAIL:  Key (passengerid)=(1) already exists.
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\yashw\PycharmProjects\pipeline\data_to_pssql.py", line 88, in load_to_postgresql
+    df.to_sql(
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\pandas\util\_decorators.py", line 333, in wrapper
+    return func(*args, **kwargs)
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\pandas\core\generic.py", line 3109, in to_sql
+    return sql.to_sql(
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\pandas\io\sql.py", line 844, in to_sql
+    return pandas_sql.to_sql(
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\pandas\io\sql.py", line 2030, in to_sql
+    total_inserted = sql_engine.insert_records(
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\pandas\io\sql.py", line 1579, in insert_records
+    raise err
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\pandas\io\sql.py", line 1570, in insert_records
+    return table.insert(chunksize=chunksize, method=method)
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\pandas\io\sql.py", line 1121, in insert
+    num_inserted = exec_insert(conn, keys, chunk_iter)
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\pandas\io\sql.py", line 1012, in _execute_insert
+    result = conn.execute(self.table.insert(), data)
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 1419, in execute
+    return meth(
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\sqlalchemy\sql\elements.py", line 527, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 1844, in _execute_context
+    return self._exec_insertmany_context(dialect, context)
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 2133, in _exec_insertmany_context
+    self._handle_dbapi_exception(
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 2363, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\sqlalchemy\engine\base.py", line 2125, in _exec_insertmany_context
+    dialect.do_execute(
+  File "C:\Users\yashw\PycharmProjects\pipeline\.venv\lib\site-packages\sqlalchemy\engine\default.py", line 952, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.IntegrityError: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "titanic_pkey"
+DETAIL:  Key (passengerid)=(1) already exists.
+
+[SQL: INSERT INTO "Titanic".titanic (passengerid, survived, pclass, name, sex, age, sibsp, parch, ticket, fare, cabin, embarked) VALUES (%(passengerid__0)s, %(survived__0)s, %(pclass__0)s, %(name__0)s, %(sex__0)s, %(age__0)s, %(sibsp__0)s, %(parch__0)s, %( ... 178440 characters truncated ... , %(sibsp__890)s, %(parch__890)s, %(ticket__890)s, %(fare__890)s, %(cabin__890)s, %(embarked__890)s)]
+[parameters: {'age__0': 22, 'pclass__0': 3, 'embarked__0': 'S', 'passengerid__0': 1, 'sex__0': 'M', 'sibsp__0': 1, 'fare__0': 7.2, 'name__0': 'Braund, Mr. Owen Harris', 'parch__0': 0, 'cabin__0': '', 'ticket__0': 'A/5 21171', 'survived__0': 0, 'age__1': 38, 'pclass__1': 1, 'embarked__1': 'C', 'passengerid__1': 2, 'sex__1': 'F', 'sibsp__1': 1, 'fare__1': 71.3, 'name__1': 'Cumings, Mrs. John Bradley (Florence Briggs Thayer)', 'parch__1': 0, 'cabin__1': 'C85', 'ticket__1': 'PC 17599', 'survived__1': 1, 'age__2': 26, 'pclass__2': 3, 'embarked__2': 'S', 'passengerid__2': 3, 'sex__2': 'F', 'sibsp__2': 0, 'fare__2': 7.9, 'name__2': 'Heikkinen, Miss. Laina', 'parch__2': 0, 'cabin__2': '', 'ticket__2': 'STON/O2. 3101282', 'survived__2': 1, 'age__3': 35, 'pclass__3': 1, 'embarked__3': 'S', 'passengerid__3': 4, 'sex__3': 'F', 'sibsp__3': 1, 'fare__3': 53.1, 'name__3': 'Futrelle, Mrs. Jacques Heath (Lily May Peel)', 'parch__3': 0, 'cabin__3': 'C123', 'ticket__3': '113803', 'survived__3': 1, 'age__4': 35, 'pclass__4': 3 ... 10592 parameters truncated ... 'ticket__886': '211536', 'survived__886': 0, 'age__887': 19, 'pclass__887': 1, 'embarked__887': 'S', 'passengerid__887': 888, 'sex__887': 'F', 'sibsp__887': 0, 'fare__887': 30.0, 'name__887': 'Graham, Miss. Margaret Edith', 'parch__887': 0, 'cabin__887': 'B42', 'ticket__887': '112053', 'survived__887': 1, 'age__888': 0, 'pclass__888': 3, 'embarked__888': 'S', 'passengerid__888': 889, 'sex__888': 'F', 'sibsp__888': 1, 'fare__888': 23.4, 'name__888': 'Johnston, Miss. Catherine Helen "Carrie"', 'parch__888': 2, 'cabin__888': '', 'ticket__888': 'W./C. 6607', 'survived__888': 0, 'age__889': 26, 'pclass__889': 1, 'embarked__889': 'C', 'passengerid__889': 890, 'sex__889': 'M', 'sibsp__889': 0, 'fare__889': 30.0, 'name__889': 'Behr, Mr. Karl Howell', 'parch__889': 0, 'cabin__889': 'C148', 'ticket__889': '111369', 'survived__889': 1, 'age__890': 32, 'pclass__890': 3, 'embarked__890': 'Q', 'passengerid__890': 891, 'sex__890': 'M', 'sibsp__890': 0, 'fare__890': 7.8, 'name__890': 'Dooley, Mr. Patrick', 'parch__890': 0, 'cabin__890': '', 'ticket__890': '370376', 'survived__890': 0}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-02-19 13:14:41 | ERROR    | run_pipeline | ❌  Step 4 ('Load to PostgreSQL (S3 → PostgreSQL)') FAILED after 0.59 seconds: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "titanic_pkey"
+DETAIL:  Key (passengerid)=(1) already exists.
+
+[SQL: INSERT INTO "Titanic".titanic (passengerid, survived, pclass, name, sex, age, sibsp, parch, ticket, fare, cabin, embarked) VALUES (%(passengerid__0)s, %(survived__0)s, %(pclass__0)s, %(name__0)s, %(sex__0)s, %(age__0)s, %(sibsp__0)s, %(parch__0)s, %( ... 178440 characters truncated ... , %(sibsp__890)s, %(parch__890)s, %(ticket__890)s, %(fare__890)s, %(cabin__890)s, %(embarked__890)s)]
+[parameters: {'age__0': 22, 'pclass__0': 3, 'embarked__0': 'S', 'passengerid__0': 1, 'sex__0': 'M', 'sibsp__0': 1, 'fare__0': 7.2, 'name__0': 'Braund, Mr. Owen Harris', 'parch__0': 0, 'cabin__0': '', 'ticket__0': 'A/5 21171', 'survived__0': 0, 'age__1': 38, 'pclass__1': 1, 'embarked__1': 'C', 'passengerid__1': 2, 'sex__1': 'F', 'sibsp__1': 1, 'fare__1': 71.3, 'name__1': 'Cumings, Mrs. John Bradley (Florence Briggs Thayer)', 'parch__1': 0, 'cabin__1': 'C85', 'ticket__1': 'PC 17599', 'survived__1': 1, 'age__2': 26, 'pclass__2': 3, 'embarked__2': 'S', 'passengerid__2': 3, 'sex__2': 'F', 'sibsp__2': 0, 'fare__2': 7.9, 'name__2': 'Heikkinen, Miss. Laina', 'parch__2': 0, 'cabin__2': '', 'ticket__2': 'STON/O2. 3101282', 'survived__2': 1, 'age__3': 35, 'pclass__3': 1, 'embarked__3': 'S', 'passengerid__3': 4, 'sex__3': 'F', 'sibsp__3': 1, 'fare__3': 53.1, 'name__3': 'Futrelle, Mrs. Jacques Heath (Lily May Peel)', 'parch__3': 0, 'cabin__3': 'C123', 'ticket__3': '113803', 'survived__3': 1, 'age__4': 35, 'pclass__4': 3 ... 10592 parameters truncated ... 'ticket__886': '211536', 'survived__886': 0, 'age__887': 19, 'pclass__887': 1, 'embarked__887': 'S', 'passengerid__887': 888, 'sex__887': 'F', 'sibsp__887': 0, 'fare__887': 30.0, 'name__887': 'Graham, Miss. Margaret Edith', 'parch__887': 0, 'cabin__887': 'B42', 'ticket__887': '112053', 'survived__887': 1, 'age__888': 0, 'pclass__888': 3, 'embarked__888': 'S', 'passengerid__888': 889, 'sex__888': 'F', 'sibsp__888': 1, 'fare__888': 23.4, 'name__888': 'Johnston, Miss. Catherine Helen "Carrie"', 'parch__888': 2, 'cabin__888': '', 'ticket__888': 'W./C. 6607', 'survived__888': 0, 'age__889': 26, 'pclass__889': 1, 'embarked__889': 'C', 'passengerid__889': 890, 'sex__889': 'M', 'sibsp__889': 0, 'fare__889': 30.0, 'name__889': 'Behr, Mr. Karl Howell', 'parch__889': 0, 'cabin__889': 'C148', 'ticket__889': '111369', 'survived__889': 1, 'age__890': 32, 'pclass__890': 3, 'embarked__890': 'Q', 'passengerid__890': 891, 'sex__890': 'M', 'sibsp__890': 0, 'fare__890': 7.8, 'name__890': 'Dooley, Mr. Patrick', 'parch__890': 0, 'cabin__890': '', 'ticket__890': '370376', 'survived__890': 0}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-02-19 13:14:41 | ERROR    | run_pipeline | Pipeline aborted due to an error: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "titanic_pkey"
+DETAIL:  Key (passengerid)=(1) already exists.
+
+[SQL: INSERT INTO "Titanic".titanic (passengerid, survived, pclass, name, sex, age, sibsp, parch, ticket, fare, cabin, embarked) VALUES (%(passengerid__0)s, %(survived__0)s, %(pclass__0)s, %(name__0)s, %(sex__0)s, %(age__0)s, %(sibsp__0)s, %(parch__0)s, %( ... 178440 characters truncated ... , %(sibsp__890)s, %(parch__890)s, %(ticket__890)s, %(fare__890)s, %(cabin__890)s, %(embarked__890)s)]
+[parameters: {'age__0': 22, 'pclass__0': 3, 'embarked__0': 'S', 'passengerid__0': 1, 'sex__0': 'M', 'sibsp__0': 1, 'fare__0': 7.2, 'name__0': 'Braund, Mr. Owen Harris', 'parch__0': 0, 'cabin__0': '', 'ticket__0': 'A/5 21171', 'survived__0': 0, 'age__1': 38, 'pclass__1': 1, 'embarked__1': 'C', 'passengerid__1': 2, 'sex__1': 'F', 'sibsp__1': 1, 'fare__1': 71.3, 'name__1': 'Cumings, Mrs. John Bradley (Florence Briggs Thayer)', 'parch__1': 0, 'cabin__1': 'C85', 'ticket__1': 'PC 17599', 'survived__1': 1, 'age__2': 26, 'pclass__2': 3, 'embarked__2': 'S', 'passengerid__2': 3, 'sex__2': 'F', 'sibsp__2': 0, 'fare__2': 7.9, 'name__2': 'Heikkinen, Miss. Laina', 'parch__2': 0, 'cabin__2': '', 'ticket__2': 'STON/O2. 3101282', 'survived__2': 1, 'age__3': 35, 'pclass__3': 1, 'embarked__3': 'S', 'passengerid__3': 4, 'sex__3': 'F', 'sibsp__3': 1, 'fare__3': 53.1, 'name__3': 'Futrelle, Mrs. Jacques Heath (Lily May Peel)', 'parch__3': 0, 'cabin__3': 'C123', 'ticket__3': '113803', 'survived__3': 1, 'age__4': 35, 'pclass__4': 3 ... 10592 parameters truncated ... 'ticket__886': '211536', 'survived__886': 0, 'age__887': 19, 'pclass__887': 1, 'embarked__887': 'S', 'passengerid__887': 888, 'sex__887': 'F', 'sibsp__887': 0, 'fare__887': 30.0, 'name__887': 'Graham, Miss. Margaret Edith', 'parch__887': 0, 'cabin__887': 'B42', 'ticket__887': '112053', 'survived__887': 1, 'age__888': 0, 'pclass__888': 3, 'embarked__888': 'S', 'passengerid__888': 889, 'sex__888': 'F', 'sibsp__888': 1, 'fare__888': 23.4, 'name__888': 'Johnston, Miss. Catherine Helen "Carrie"', 'parch__888': 2, 'cabin__888': '', 'ticket__888': 'W./C. 6607', 'survived__888': 0, 'age__889': 26, 'pclass__889': 1, 'embarked__889': 'C', 'passengerid__889': 890, 'sex__889': 'M', 'sibsp__889': 0, 'fare__889': 30.0, 'name__889': 'Behr, Mr. Karl Howell', 'parch__889': 0, 'cabin__889': 'C148', 'ticket__889': '111369', 'survived__889': 1, 'age__890': 32, 'pclass__890': 3, 'embarked__890': 'Q', 'passengerid__890': 891, 'sex__890': 'M', 'sibsp__890': 0, 'fare__890': 7.8, 'name__890': 'Dooley, Mr. Patrick', 'parch__890': 0, 'cabin__890': '', 'ticket__890': '370376', 'survived__890': 0}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
