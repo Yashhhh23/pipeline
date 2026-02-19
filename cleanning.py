@@ -23,7 +23,7 @@ def clean_and_upload() -> None:
         logger.info("Cleaning step complete — '%s' uploaded to S3.", CLEANED_FILE)
 
     except Exception as e:
-        logger.exception("Error during cleaning/upload step: %s", e)
+        logger.exception(".Error during cleaning/upload step: %s", e)
         raise
 
 
